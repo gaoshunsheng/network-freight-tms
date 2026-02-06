@@ -30,10 +30,12 @@ spec:
       labels:
         app: tms-order
     spec:
+      imagePullSecrets:
+        - name: aliyun-acr-credential
       containers:
         - name: order
-          image: tms-order:latest
-          imagePullPolicy: IfNotPresent
+          image: crpi-wthkr9oul3l0b0il.cn-beijing.personal.cr.aliyuncs.com/tms_project/tms-order:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 9004
           env:

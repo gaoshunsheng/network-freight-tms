@@ -181,8 +181,8 @@ docker-compose ps
 ## 9. 需求分析与规划
 
 详细的需求文档请参考 [REQUIREMENTS.md](./REQUIREMENTS.md)。
-详细的任务列表与进度请参考 [TASKS.md](./TASKS.md)。
-详细的测试方案请参考 [TEST_PLAN.md](./TEST_PLAN.md)。
+详细的任务列表与进度请参考 [TASKS.md](../../TASKS.md)。
+详细的测试方案请参考 [TEST_PLAN.md](../qa/TEST_PLAN.md)。
 
 ## 10. 接口规范补充
 

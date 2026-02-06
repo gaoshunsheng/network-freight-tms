@@ -31,10 +31,12 @@ spec:
       labels:
         app: tms-gateway
     spec:
+      imagePullSecrets:
+        - name: aliyun-acr-credential
       containers:
         - name: gateway
-          image: tms-gateway:latest
-          imagePullPolicy: IfNotPresent
+          image: crpi-wthkr9oul3l0b0il.cn-beijing.personal.cr.aliyuncs.com/tms_project/tms-gateway:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 9000
           env:

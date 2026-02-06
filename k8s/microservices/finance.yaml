@@ -30,10 +30,12 @@ spec:
       labels:
         app: tms-finance
     spec:
+      imagePullSecrets:
+        - name: aliyun-acr-credential
       containers:
         - name: finance
-          image: tms-finance:latest
-          imagePullPolicy: IfNotPresent
+          image: crpi-wthkr9oul3l0b0il.cn-beijing.personal.cr.aliyuncs.com/tms_project/tms-finance:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 9005
           env:

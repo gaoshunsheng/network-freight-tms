@@ -30,10 +30,12 @@ spec:
       labels:
         app: tms-user
     spec:
+      imagePullSecrets:
+        - name: aliyun-acr-credential
       containers:
         - name: user
-          image: tms-user:latest
-          imagePullPolicy: IfNotPresent
+          image: crpi-wthkr9oul3l0b0il.cn-beijing.personal.cr.aliyuncs.com/tms_project/tms-user:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 9001
           env:
