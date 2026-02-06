@@ -7,7 +7,7 @@ pipeline {
 
     environment {
         // Project configuration
-        REGISTRY = 'registry.cn-beijing.aliyuncs.com'
+        REGISTRY = 'crpi-wthkr9oul3l0b0il.cn-beijing.personal.cr.aliyuncs.com'
         REGISTRY_NAMESPACE = 'tms_project'
         // Credentials ID in KubeSphere/Jenkins
         REGISTRY_CREDENTIAL_ID = 'aliyun-acr-credential'
