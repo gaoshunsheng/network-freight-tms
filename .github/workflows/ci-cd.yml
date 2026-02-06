@@ -25,7 +25,7 @@ jobs:
         cache: maven
 
     - name: Build with Maven
-      run: mvn clean package -DskipTests -f network-freight-tms/pom.xml
+      run: mvn clean package -DskipTests -f pom.xml
 
     - name: Set up Docker Buildx
       uses: docker/setup-buildx-action@v3
@@ -47,7 +47,7 @@ jobs:
           LATEST_TAG="${REGISTRY}/${NAMESPACE}/${app}:latest"
           
           echo "Building ${app}..."
-          docker build -t ${IMAGE_TAG} -f network-freight-tms/docker/backend/Dockerfile --build-arg JAR_FILE=${app}/target/${app}-${APP_VERSION}.jar network-freight-tms
+          docker build -t ${IMAGE_TAG} -f docker/backend/Dockerfile --build-arg JAR_FILE=${app}/target/${app}-${APP_VERSION}.jar .
           docker tag ${IMAGE_TAG} ${LATEST_TAG}
           
           echo "Pushing ${app}..."

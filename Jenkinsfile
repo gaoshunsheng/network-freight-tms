@@ -27,7 +27,7 @@ pipeline {
         stage('Maven Build') {
             steps {
                 container('maven') {
-                    sh 'mvn clean package -DskipTests -f network-freight-tms/pom.xml'
+                    sh 'mvn clean package -DskipTests -f pom.xml'
                 }
             }
         }
@@ -44,7 +44,7 @@ pipeline {
                                 def latestTag = "${REGISTRY}/${REGISTRY_NAMESPACE}/${app}:latest"
                                 
                                 // Build image
-                                sh "docker build -t ${imageTag} -f network-freight-tms/docker/backend/Dockerfile --build-arg JAR_FILE=${app}/target/${app}-${APP_VERSION}.jar network-freight-tms"
+                                sh "docker build -t ${imageTag} -f docker/backend/Dockerfile --build-arg JAR_FILE=${app}/target/${app}-${APP_VERSION}.jar ."
                                 sh "docker tag ${imageTag} ${latestTag}"
                                 
                                 // Push image
