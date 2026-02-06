@@ -1,0 +1,57 @@
+version: '3.8'
+services:
+  nacos:
+    image: nacos/nacos-server:v2.3.1
+    container_name: nacos-standalone
+    environment:
+      - MODE=standalone
+      - NACOS_AUTH_ENABLE=true
+      - NACOS_AUTH_TOKEN=SecretKey012345678901234567890123456789012345678901234567890123456789
+      - NACOS_AUTH_IDENTITY_KEY=nacos
+      - NACOS_AUTH_IDENTITY_VALUE=nacos
+    ports:
+      - "8848:8848"
+      - "9848:9848"
+    networks:
+      - tms-net
+
+  mysql:
+    image: mysql:8.0
+    container_name: tms-mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_DATABASE=tms_user
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./data/mysql:/var/lib/mysql
+    networks:
+      - tms-net
+    command: --default-authentication-plugin=mysql_native_password
+
+  redis:
+    image: redis:7.0
+    container_name: tms-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - tms-net
+
+  minio:
+    image: minio/minio
+    container_name: tms-minio
+    environment:
+      - MINIO_ROOT_USER=minioadmin
+      - MINIO_ROOT_PASSWORD=minioadmin
+    ports:
+      - "9002:9000"
+      - "9003:9001"
+    volumes:
+      - ./data/minio:/data
+    networks:
+      - tms-net
+    command: server /data --console-address ":9001"
+
+networks:
+  tms-net:
+    driver: bridge

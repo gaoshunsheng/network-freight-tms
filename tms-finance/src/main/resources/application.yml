@@ -1,0 +1,40 @@
+server:
+  port: 9005
+
+spring:
+  application:
+    name: tms-finance
+  config:
+    import: optional:nacos:tms-finance.yaml
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/tms_finance?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+  cloud:
+    nacos:
+      username: nacos
+      password: nacos
+      discovery:
+        server-addr: 127.0.0.1:8848
+      config:
+        server-addr: 127.0.0.1:8848
+        file-extension: yaml
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  mapper-locations: classpath:mapper/*.xml
+
+# 支付宝配置 (请替换为真实参数或沙箱环境参数)
+alipay:
+  app-id: 2021000122600000 # 示例APPID
+  merchant-private-key: MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ... # 示例商户私钥
+  alipay-public-key: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA... # 示例支付宝公钥
+  notify-url: http://localhost:9005/payment/alipay/notify
+  return-url: http://localhost:9005/payment/alipay/return
+  gateway-url: https://openapi-sandbox.dl.alipaydev.com/gateway.do # 沙箱网关
+  sign-type: RSA2
+  charset: UTF-8
+  format: json

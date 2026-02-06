@@ -1,0 +1,75 @@
+# User Service
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tms-user
+  namespace: tms-prod
+  labels:
+    app: tms-user
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tms-user
+  template:
+    metadata:
+      labels:
+        app: tms-user
+    spec:
+      containers:
+      - name: tms-user
+        image: tms-user:v1.0.0
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 9001
+        env:
+        - name: SPRING_CLOUD_NACOS_DISCOVERY_SERVER_ADDR
+          valueFrom:
+            configMapKeyRef:
+              name: tms-config
+              key: NACOS_ADDR
+        - name: SPRING_CLOUD_NACOS_CONFIG_SERVER_ADDR
+          valueFrom:
+            configMapKeyRef:
+              name: tms-config
+              key: NACOS_ADDR
+        - name: SPRING_DATASOURCE_URL
+          value: "jdbc:mysql://host.docker.internal:3306/tms_user?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai"
+---
+# Order Service
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tms-order
+  namespace: tms-prod
+  labels:
+    app: tms-order
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tms-order
+  template:
+    metadata:
+      labels:
+        app: tms-order
+    spec:
+      containers:
+      - name: tms-order
+        image: tms-order:v1.0.0
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 9004
+        env:
+        - name: SPRING_CLOUD_NACOS_DISCOVERY_SERVER_ADDR
+          valueFrom:
+            configMapKeyRef:
+              name: tms-config
+              key: NACOS_ADDR
+        - name: SPRING_CLOUD_NACOS_CONFIG_SERVER_ADDR
+          valueFrom:
+            configMapKeyRef:
+              name: tms-config
+              key: NACOS_ADDR
+        - name: SPRING_DATASOURCE_URL
+          value: "jdbc:mysql://host.docker.internal:3306/tms_order?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai"

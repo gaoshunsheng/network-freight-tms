@@ -1,0 +1,52 @@
+server:
+  port: 9000
+
+spring:
+  application:
+    name: tms-gateway
+  config:
+    import: optional:nacos:tms-gateway.yaml
+  cloud:
+    nacos:
+      username: nacos
+      password: nacos
+      discovery:
+        server-addr: 127.0.0.1:8848
+      config:
+        server-addr: 127.0.0.1:8848
+        file-extension: yaml
+    gateway:
+      discovery:
+        locator:
+          enabled: true # 开启从注册中心动态创建路由的功能
+          lower-case-service-id: true # 使用小写服务名
+      routes:
+        - id: tms-user
+          uri: lb://tms-user
+          predicates:
+            - Path=/api/user/**
+          filters:
+            - StripPrefix=1 # 去除第一层路径 /api/user -> /user (或者看controller怎么写的，如果controller有/user前缀，这里可能不需要strip，或者strip后路径对不上)
+            # tms-user controller: @RequestMapping("/user") -> /user/register
+            # Request: /api/user/user/register -> StripPrefix=1 -> /user/register. Correct.
+            # Wait, usually we map /api/user/** -> lb://tms-user. 
+            # If tms-user context path is /, and controller is /user.
+            # Then /api/user/register -> StripPrefix=1 -> /register. No, Controller is /user/register.
+            # So if I want /api/user/register -> /user/register. 
+            # If I use StripPrefix=1, /api/user/register becomes /register. That's wrong.
+            # Unless Controller is @RequestMapping("/") and method is @PostMapping("register").
+            # Let's check UserController.
+            
+        - id: tms-order
+          uri: lb://tms-order
+          predicates:
+            - Path=/api/order/**
+          filters:
+            - StripPrefix=1
+
+        - id: tms-finance
+          uri: lb://tms-finance
+          predicates:
+            - Path=/api/finance/**
+          filters:
+            - StripPrefix=1

@@ -1,0 +1,70 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: tms-nacos
+  namespace: tms-dev
+  labels:
+    app: tms-nacos
+spec:
+  ports:
+    - port: 8848
+      targetPort: 8848
+      name: http
+    - port: 9848
+      targetPort: 9848
+      name: client-rpc
+    - port: 9849
+      targetPort: 9849
+      name: raft-rpc
+  selector:
+    app: tms-nacos
+  type: NodePort # Using NodePort for easier access during dev, or ClusterIP if Ingress used
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tms-nacos
+  namespace: tms-dev
+  labels:
+    app: tms-nacos
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tms-nacos
+  template:
+    metadata:
+      labels:
+        app: tms-nacos
+    spec:
+      containers:
+        - name: nacos
+          image: nacos/nacos-server:v2.3.1
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "500m"
+          ports:
+            - containerPort: 8848
+              name: client
+            - containerPort: 9848
+              name: client-rpc
+            - containerPort: 9849
+              name: raft-rpc
+          env:
+            - name: MODE
+              value: "standalone"
+            - name: NACOS_AUTH_ENABLE
+              value: "true"
+            - name: NACOS_AUTH_TOKEN
+              value: "SecretKey012345678901234567890123456789012345678901234567890123456789"
+            - name: NACOS_AUTH_IDENTITY_KEY
+              value: "nacos"
+            - name: NACOS_AUTH_IDENTITY_VALUE
+              value: "nacos"
+          volumeMounts:
+            - name: nacos-data
+              mountPath: /home/nacos/data
+      volumes:
+        - name: nacos-data
+          emptyDir: {} # Use PVC in production

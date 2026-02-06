@@ -1,0 +1,45 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: tms-redis
+  namespace: tms-dev
+  labels:
+    app: tms-redis
+spec:
+  ports:
+    - port: 6379
+      targetPort: 6379
+      name: redis
+  selector:
+    app: tms-redis
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tms-redis
+  namespace: tms-dev
+  labels:
+    app: tms-redis
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tms-redis
+  template:
+    metadata:
+      labels:
+        app: tms-redis
+    spec:
+      containers:
+        - name: redis
+          image: redis:6.2
+          ports:
+            - containerPort: 6379
+              name: redis
+          args: ["redis-server", "--appendonly", "yes"]
+          volumeMounts:
+            - name: redis-data
+              mountPath: /data
+      volumes:
+        - name: redis-data
+          emptyDir: {} # For dev, emptyDir is fine. Prod should use PVC

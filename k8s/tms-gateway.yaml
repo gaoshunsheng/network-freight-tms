@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tms-gateway
+  namespace: tms-prod
+  labels:
+    app: tms-gateway
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tms-gateway
+  template:
+    metadata:
+      labels:
+        app: tms-gateway
+    spec:
+      containers:
+      - name: tms-gateway
+        image: tms-gateway:v1.0.0
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 9000
+        env:
+        - name: JAVA_OPTS
+          value: "-Xmx512m -Xms256m"
+        # Pass Nacos address from ConfigMap
+        # Note: We need to override spring.cloud.nacos.discovery.server-addr in application.yml
+        # Or use JVM arg: -Dspring.cloud.nacos.discovery.server-addr=...
+        - name: SPRING_CLOUD_NACOS_DISCOVERY_SERVER_ADDR
+          valueFrom:
+            configMapKeyRef:
+              name: tms-config
+              key: NACOS_ADDR
+        - name: SPRING_CLOUD_NACOS_CONFIG_SERVER_ADDR
+          valueFrom:
+            configMapKeyRef:
+              name: tms-config
+              key: NACOS_ADDR
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tms-gateway-svc
+  namespace: tms-prod
+spec:
+  selector:
+    app: tms-gateway
+  ports:
+    - protocol: TCP
+      port: 9000
+      targetPort: 9000
+  type: ClusterIP

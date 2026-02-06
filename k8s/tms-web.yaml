@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tms-web
+  namespace: tms-prod
+  labels:
+    app: tms-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tms-web
+  template:
+    metadata:
+      labels:
+        app: tms-web
+    spec:
+      containers:
+      - name: tms-web
+        image: tms-web:v1.0.0
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tms-web-svc
+  namespace: tms-prod
+spec:
+  selector:
+    app: tms-web
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+      nodePort: 30001
+  type: NodePort

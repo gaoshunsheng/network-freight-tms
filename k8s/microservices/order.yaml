@@ -1,0 +1,45 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: tms-order
+  namespace: tms-dev
+  labels:
+    app: tms-order
+spec:
+  ports:
+    - port: 9004
+      targetPort: 9004
+      name: http
+  selector:
+    app: tms-order
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tms-order
+  namespace: tms-dev
+  labels:
+    app: tms-order
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tms-order
+  template:
+    metadata:
+      labels:
+        app: tms-order
+    spec:
+      containers:
+        - name: order
+          image: tms-order:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 9004
+          env:
+            - name: SPRING_CLOUD_NACOS_DISCOVERY_SERVER_ADDR
+              value: "tms-nacos.tms-dev.svc.cluster.local:8848"
+            - name: SPRING_CLOUD_NACOS_CONFIG_SERVER_ADDR
+              value: "tms-nacos.tms-dev.svc.cluster.local:8848"
+            - name: SPRING_DATASOURCE_URL
+              value: "jdbc:mysql://tms-mysql.tms-dev.svc.cluster.local:3306/tms_order?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai"

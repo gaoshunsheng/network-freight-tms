@@ -1,0 +1,40 @@
+server:
+  port: 9001
+
+spring:
+  application:
+    name: tms-user
+  config:
+    import: optional:nacos:tms-user.yaml
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/tms_user?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+  cloud:
+    nacos:
+      username: nacos
+      password: nacos
+      discovery:
+        server-addr: 127.0.0.1:8848
+      config:
+        server-addr: 127.0.0.1:8848
+        file-extension: yaml
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  mapper-locations: classpath:mapper/*.xml
+
+minio:
+  endpoint: http://127.0.0.1:9002
+  access-key: minioadmin
+  secret-key: minioadmin
+  bucket-name: tms-files
+
+baidu:
+  ocr:
+    app-id: YOUR_APP_ID
+    api-key: YOUR_API_KEY
+    secret-key: YOUR_SECRET_KEY
