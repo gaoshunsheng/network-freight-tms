@@ -38,3 +38,7 @@ baidu:
     app-id: YOUR_APP_ID
     api-key: YOUR_API_KEY
     secret-key: YOUR_SECRET_KEY
+
+springdoc:
+  api-docs:
+    path: /user/v3/api-docs

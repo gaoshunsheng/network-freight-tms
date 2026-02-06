@@ -50,3 +50,21 @@ spring:
             - Path=/api/finance/**
           filters:
             - StripPrefix=1
+
+knife4j:
+  gateway:
+    enabled: true
+    strategy: discover
+    discover:
+      enabled: true
+      version: openapi3
+      service-config:
+        tms-user:
+          group-name: 用户服务
+          order: 1
+        tms-order:
+          group-name: 订单服务
+          order: 2
+        tms-finance:
+          group-name: 财务服务
+          order: 3

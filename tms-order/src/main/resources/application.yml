@@ -26,3 +26,7 @@ mybatis-plus:
     map-underscore-to-camel-case: true
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
   mapper-locations: classpath:mapper/*.xml
+
+springdoc:
+  api-docs:
+    path: /order/v3/api-docs

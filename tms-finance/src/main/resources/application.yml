@@ -38,3 +38,7 @@ alipay:
   sign-type: RSA2
   charset: UTF-8
   format: json
+
+springdoc:
+  api-docs:
+    path: /finance/v3/api-docs
